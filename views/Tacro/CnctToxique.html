@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Moins de 8 mois</title>
+  <link rel="stylesheet" href="../../styles/style.css">
+
+</head>
+<body>
+  <div class="app-container">
+     <!-- Barre de titre améliorée -->
+     <div class="app-header">
+        <div class="app-title">
+          <img src="../../assets/pharmaco.png" alt="Logo PharmaLab" class="logo-image">
+          <span>SERVICE DE PHARMACOLOGIE CLINIQUE DE MONASTIR</span>
+        </div>
+        <div class="window-controls">
+            <button id="btn-retour" class="win-btn">&#x2190;</button> <!-- Flèche gauche -->
+            <button id="btn-minimize" class="win-btn">−</button>
+          <button id="btn-maximize" class="win-btn">□</button>
+          <button id="btn-close" class="win-btn">×</button>
+        </div>
+      </div>
+      <div class="main-content" >
+        <form class="prediction-form">
+            <hr>
+            <h2 class="form-title">Tacrolimus ⚕</h2>
+ <hr><br>
+
+<div class="form-group" style="margin-top: 50px;">
+    <label for="age">C initial</label>
+    <input type="number" id="cInit" class="form-input" placeholder="Entrez la concentration initiale" >
+</div>
+<hr>
+<div class="form-group">
+    <label for="weight">C attendu</label>
+    <input type="number" id="cAtt" class="form-input" placeholder="Entrez la concentration attendue">
+</div>
+<hr>
+
+<div class="form-group">
+    <label for="delay">Ke</label>
+    <input type="number" id="ke" class="form-input" placeholder="Entrez la constante d’élimination" step="0.01">
+</div>
+<hr>
+<button type="submit" class="predict-btn" id="cal-btn" style="margin-top: 40px;margin-left: 85px;width: 110px;">Calculer</button>
+
+ <div class="cadre" style="height: 47px;">
+        <span class="parameter" style="width: 180px;">
+            <span class="param-name"> <b> Temps : </b></span>
+            <span class="param-value" id="temps">--</span>
+        </span>
+    </div>
+
+<!-- Section de chargement -->
+</div>
+</div>   
+  </div>
+   <footer class="app-footer">
+    <div class="footer-content">
+      <span> MEDICAL VISION</span>
+      <img src="../../assets/logo.png" alt="Logo Medical" class="footer-logo">
+    </div>
+  </footer>
+</body>
+<script>
+ document.addEventListener("DOMContentLoaded", () => {
+  const cInit = document.getElementById("cInit");
+  const cAtt = document.getElementById("cAtt");
+  const ke = document.getElementById("ke");
+  const temps = document.getElementById("temps"); // ← ici la correction
+  const form = document.querySelector(".prediction-form");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const ci = parseFloat(cInit.value);
+    const ca = parseFloat(cAtt.value);
+    const k = parseFloat(ke.value);
+
+    if (isNaN(ci) || isNaN(ca) || isNaN(k) || ci <= 0 || ca <= 0 || k <= 0) {
+      temps.textContent = "Valeurs invalides";
+      return;
+    }
+
+    const t = (Math.log(ci) - Math.log(ca)) / k;
+    temps.textContent = t.toFixed(2) + " h";
+  });
+});
+
+</script>
+
+
+
+
+<script src="renderer.js"></script>
+
+
+</html>

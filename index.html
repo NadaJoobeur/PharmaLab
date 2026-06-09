@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion des Durées - PharmaLab</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles\style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Barre de titre améliorée -->
+    <div class="app-header">
+      <div class="app-title">
+        <img src="assets/pharmaco.png" alt="Logo PharmaLab" class="logo-image">
+        <span>SERVICE DE PHARMACOLOGIE CLINIQUE DE MONASTIR</span>
+    </div>
+      <div class="window-controls">
+        <button id="btn-minimize" class="win-btn">−</button>
+        <button id="btn-maximize" class="win-btn">□</button>
+        <button id="btn-close" class="win-btn">×</button>
+      </div>
+    </div>
+
+   <!-- Contenu principal réorganisé -->
+  <div class="main-contentInd">
+
+  <!-- Barre latérale des médicaments -->
+  <div class="sidebar">
+    <h2 class="menu-title">Liste des Médicaments</h2>
+    <hr>
+    <ul class="medicament-list">
+      <li class="medicament-item">Tacro</li>
+      <li class="medicament-item">Vanco</li>
+     
+      <!-- Autres médicaments -->
+    </ul>
+  </div>
+
+  <!-- Contenu principal à droite -->
+  <div class="content-area">
+    <h1 class="main-title1">
+      <span class="title-icon">💊</span>
+      Bienvenue sur PharmaLab
+    </h1>
+    <!-- Tu peux ajouter ici plus de contenu à droite -->
+  </div>
+
+</div> <!-- Fin de .main-content -->
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span> MEDICAL VISION</span>
+      <img src="assets/logo.png" alt="Logo Medical" class="footer-logo">
+    </div>
+  </footer>
+  <script src="renderer.js"></script>
+</body>
+</html>

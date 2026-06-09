@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Résultats de Prédiction</title>
+  <link rel="stylesheet" href="../../styles/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-title">
+        <img src="../../assets/pharmaco.png" alt="Logo PharmaLab" class="logo-image">
+        <span>SERVICE DE PHARMACOLOGIE CLINIQUE DE MONASTIR</span>
+      </div>
+      <div class="window-controls">
+        <button id="btn-retour2" class="win-btn">&#x2190;</button>
+        <button id="btn-minimize" class="win-btn">−</button>
+        <button id="btn-maximize" class="win-btn">□</button>
+        <button id="btn-close" class="win-btn">×</button>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main class="main-content1">
+      <div class="result-card1">
+        <h2 class="section-title1">Recommandation</h2>
+    
+        
+        <section class="dose-calculation">
+          <h3>Calcul des Doses Recommandées</h3>
+         <div style="display: flex; gap: 150px; align-items: flex-start; flex-wrap: wrap;">
+    
+    <!-- 🔵 div1 : CMI et Cmin, max, moyenne -->
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div class="form-group1">
+        <label for="dl">CMI :</label>
+        <input type="number" id="dl" placeholder="Entrez CMI" style="width: 120px; margin-left: 10px;">
+      </div>
+      <div class="form-group1">
+        <label for="min-target">C<sub>min</sub> Attendue :</label>
+        <input type="number" id="min-target" placeholder="Entrez Cmin" style="width: 120px;margin-left: 10px;">
+      </div>
+      <div class="form-group1">
+        <label for="max-target">C<sub>max</sub> Attendue :</label>
+        <input type="number" id="max-target" placeholder="Entrez Cmax" style="width: 120px;margin-left: 10px;">
+      </div>
+      <div class="form-group1">
+        <label>C<sub>min</sub> Moyenne :</label>
+        <span id="mean-target" style="margin-left: 10px;"> --</span>
+      </div>
+    </div>
+
+    <!-- 🟢 div2 : bouton Calculer -->
+    <div   style="display: flex; flex-direction: column; justify-content: center; margin-top: 20px;">
+      <button id="validate-dl" class="action-btn" style="background: #0066cc;color: white;">Calculer</button>
+    </div>
+
+    <!-- 🟣 div3 : résultats AUC -->
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div class="result-row">
+        <b>AUC<sub>min</sub> Prévu :</b> <span id="auc-min"> --</span>
+      </div>
+      <div class="result-row">
+        <b>AUC<sub>max</sub> Prévu :</b> <span id="auc-max"> --</span>
+      </div>
+      <div class="result-row">
+        <b>AUC<sub>mean</sub> Prévu :</b> <span id="auc-mean"> --</span>
+      </div>
+    </div>
+
+  </div>
+          <!-- Deuxième colonne : Bouton -->
+            <div class="column button-col">
+              <button id="calculate-dose" class="action-btn">Calculer</button>
+            </div>
+            
+            <!-- Troisième colonne : Résultats -->
+            <div class="column results-col">
+              <div class="calculation-results">
+                <div class="result-row">
+                  <span >Dose Recommandée (Minimale) :</span>
+                  <span id="rec-dose-min"> --</span>
+                </div>
+                <div class="result-row">
+                  <span>Dose Recommandée (Maximale) :</span>
+                  <span id="rec-dose-max"> --</span>
+                </div>
+                <div class="result-row">
+                  <span>Dose Recommandée (Moyenne) :</span>
+                  <span id="rec-dose-mean"> --</span>
+                </div>
+              </div>
+            </div>
+        </section>
+    
+        <hr>
+    
+       <!-- <section class="dose-calculation">
+          <h3>Sauvegarde</h3>
+          <div class="form-group-row1">
+            <label for="patient-id">ID du Patient :</label>
+            <input type="text" id="patient-id" placeholder="PT-0001" required>
+            <button id="btn-save-all" class="save-btn">💾 Sauvegarder</button>
+          </div>
+        </section> -->
+      </div>
+    </main>
+    
+  </div>
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span> MEDICAL VISION</span>
+      <img src="../../assets/logo.png" alt="Logo Medical" class="footer-logo">
+    </div>
+  </footer>
+  <script src="renderer.js"></script>
+</body>
+</html>
